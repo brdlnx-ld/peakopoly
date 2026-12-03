@@ -82,3 +82,7 @@ header{padding-top:10px;padding-bottom:10px;gap:16px}.brand{min-width:0}.brand-i
 .family-link{display:block;color:#edc48a;border-left:4px solid #b47c4b}
 .family-panel .actions{flex-wrap:wrap;gap:8px}
 .family-panel select{max-width:100%}
+
+.bank-breakdown{border-left:4px solid var(--mint);margin-top:12px}
+.bank-breakdown p{line-height:1.55}
+#trade-bank-preview{margin:12px 0}
