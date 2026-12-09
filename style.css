@@ -88,3 +88,5 @@ header{padding-top:10px;padding-bottom:10px;gap:16px}.brand{min-width:0}.brand-i
 #trade-bank-preview{margin:12px 0}
 
 .inactive-panel{border:2px solid #6be4ff}.inactive-link{display:block;color:#a6eaff;text-decoration:none;border:1px solid #3080a0}.inactive-panel .primary{min-height:52px;width:100%}
+
+.burner-panel{border:1px solid #b8f56e;background:linear-gradient(150deg,#142621,#0c1524);box-shadow:0 0 18px #8dc85612}.burner-link{display:block;color:#c9fc91;border:1px solid #648a4c;text-decoration:none}.burner-panel h2,.burner-panel h3{color:#d1ffab}.heist-jobs{display:grid;gap:12px}.burner-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem}.burner-panel select,.burner-panel input{max-width:100%;min-height:44px}.burner-panel .actions{flex-wrap:wrap}@media(min-width:700px){.heist-jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
