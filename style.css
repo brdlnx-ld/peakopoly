@@ -55,19 +55,18 @@ header{padding-top:10px;padding-bottom:10px;gap:16px}.brand{min-width:0}.brand-i
 .parcel-track{position:relative;height:76px;overflow:hidden;background:repeating-linear-gradient(90deg,#24364a 0 20px,#172535 20px 22px);border:1px solid var(--line);border-radius:12px}
 .moving-parcel{position:absolute;top:25px;left:0;white-space:nowrap;padding:3px 8px;background:var(--card);animation:parcel-travel var(--travel) linear forwards}
 @keyframes parcel-travel{from{left:0;transform:translateX(0)}to{left:100%;transform:translateX(-100%)}}
-.scanner-sequence{display:flex;flex-wrap:wrap;gap:6px;min-height:70px;margin:12px 0}
-.scanner-cue{display:inline-grid;place-items:center;width:36px;height:48px;opacity:.15;animation:scanner-light 700ms 1}
-@keyframes scanner-light{0%,100%{opacity:.15}10%,90%{opacity:1;outline:2px solid white}}
 .pad-0{background:#9b3451;color:white}.pad-1{background:#205e9d;color:white}.pad-2{background:#326144;color:white}.pad-3{background:#71541b;color:white}
-@media(prefers-reduced-motion:reduce){.moving-parcel{animation:none;position:static;display:inline-block;margin:24px 8px}.scanner-cue{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving-parcel{animation:none;position:static;display:inline-block;margin:24px 8px}}
 
 .multi-belt{height:154px}
 .belt-shipment{position:absolute;padding:5px 8px;border-radius:7px;background:#273b52;border:1px solid var(--line);font-size:12px;white-space:nowrap;pointer-events:none}
 .belt-shipment[hidden]{display:none}
 .head-shipment{background:#16483f;border:2px solid #a2f8d8;color:#fff;font-weight:700;z-index:2}
-.scanner-cue{opacity:0;animation-fill-mode:both}
-@keyframes scanner-light{0%,100%{opacity:0}10%,90%{opacity:1;outline:2px solid white}}
-@media(prefers-reduced-motion:reduce){.scanner-cue{opacity:0;animation:scanner-light 700ms 1;animation-fill-mode:both}}
+/* Scanner uses explicit readable states, including with reduced motion. */
+.scanner-sequence{display:grid;justify-items:center;gap:12px;margin:20px 0;min-height:180px}
+.scanner-display{display:grid;place-items:center;width:120px;height:120px;border:3px solid #fff;border-radius:20px;font-size:72px;font-weight:800;line-height:1;background:#172535;color:#fff}
+.scanner-display.pad-0{background:#9b3451}.scanner-display.pad-1{background:#205e9d}.scanner-display.pad-2{background:#326144}.scanner-display.pad-3{background:#71541b}
+.scanner-status{margin:0;text-align:center;font-size:18px;color:var(--ink)}
 
 .advent-chaos{border:1px solid #da91bb}
 .advent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
