@@ -16,7 +16,17 @@ function courtPending(){try{return JSON.parse(localStorage.getItem('peak-pending
 function courtReport(x){const canFile=courtData.enabled&&x.status==='open'&&courtNow()<x.deadline&&courtNow()<courtData.closes&&!courtPlayer.frozen&&!courtPending();return `<section class="card"><div class="eyebrow">Private case ${courtEsc(x.id.slice(0,6))} · ${courtEsc(x.status)}</div><h2>Police report</h2><p>${courtEsc(x.loss)}</p><p>Report window: ${courtWhen(x.windowStart)} → ${courtWhen(x.windowEnd)}.</p><ul>${x.clues.map(t=>'<li>'+courtEsc(t)+'</li>').join('')}</ul><p>Deadline: <b>${courtWhen(x.deadline)}</b>.</p>${canFile?`<form data-court-case="${courtEsc(x.id)}"><label>Who was responsible?<select name="suspect" required><option value="">Choose a suspect</option>${courtData.suspects.map(q=>'<option value="'+courtEsc(q.id)+'">'+courtEsc(q.token)+' '+courtEsc(q.name)+'</option>').join('')}</select></label><p><small>${courtPlayer.cash<250?'You need £250 available cash to file.':'One accusation for this case. The court keeps the fee.'}</small></p><button class="danger" ${courtPlayer.cash<250?'disabled':''}>Review £250 filing</button></form>`:x.result?'<p><b>'+courtEsc(x.result)+'</b></p>':'<p>No filing is available right now. Closed cases cannot be reopened.</p>'}</section>`;}
 function courtRender(message=''){
  const app=document.querySelector('#court-app'),entry=document.querySelector('#court-entry');
- if(!app){if(entry)entry.hidden=!courtData||courtData.exempt;if(entry&&courtData&&!courtData.exempt){const open=courtData.cases.filter(x=>x.status==='open'&&courtNow()<x.deadline).length;entry.hidden=false;entry.innerHTML='<a class="home-attention" href="court.html">🚨 <b>'+courtEsc(open?open+' police '+(open===1?'report':'reports')+' waiting':'Police reports & court')+'</b><span>→</span></a>';}return;}
+ if(!app){
+  const oversight=!!courtData?.admin;
+  if(entry)entry.hidden=!courtData||(courtData.exempt&&!oversight);
+  if(entry&&courtData&&(!courtData.exempt||oversight)){
+   const open=courtData.cases.filter(x=>x.status==='open'&&courtNow()<x.deadline).length;
+   const label=oversight?'Court oversight · read-only':open?open+' police '+(open===1?'report':'reports')+' waiting':'Police reports & court';
+   entry.hidden=false;entry.innerHTML='<a class="home-attention" href="court.html">🚨 <b>'+courtEsc(label)+'</b><span>→</span></a>';
+  }
+  return;
+ }
+
  if(!courtData){app.innerHTML='<h1>Police reports & court</h1><section class="card"><p>'+courtEsc(message||'The court is not open yet. Refresh shortly.')+'</p><a href="index.html#home">Return to Peakopoly →</a></section>';return;}
  if(courtData.exempt){app.innerHTML='<h1>Police reports & court</h1><section class="card"><h2>You’re exempt</h2><p>The Boss and observer accounts cannot receive cases, be accused or file accusations.</p><a href="index.html#home">Return to the game →</a></section>'+(courtData.admin?courtOversight(courtData.admin):'');return;}
  const pending=courtPending();
